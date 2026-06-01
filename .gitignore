@@ -1,0 +1,62 @@
+# ---- Secrets / local config ----
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ---- Terraform ----
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+!*.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+backend.hcl
+!backend.hcl.example
+.terraformrc
+terraform.rc
+
+# ---- Node (promptfoo / Marp tooling) ----
+node_modules/
+package-lock.json
+.npm/
+
+# ---- Slides build output ----
+slides/*.html
+slides/*.pdf
+slides/*.pptx
+
+# ---- Datadog ----
+.ddtrace
+dd-trace.log
+
+# ---- Editors / OS ----
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+.DS_Store
+Thumbs.db
