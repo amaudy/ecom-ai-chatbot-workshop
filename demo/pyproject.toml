@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecom-chatbot"
+version = "0.1.0"
+description = "Grounded Thai e-commerce AI chatbot reference demo (Amazon Bedrock + Anthropic SDK)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "anthropic[bedrock]>=0.40",
+    "boto3>=1.34",
+    "python-dotenv>=1.0",
+    "ddtrace>=2.10",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+ecom-chatbot = "demo.cli:main"
+
+# src-layout: the importable package "demo" lives under src/.
+# NOTE: the top-level evals/ and tests/ directories are intentionally NOT part
+# of the installed package; they are run from the project root.
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# Ship the synthetic data files with the package (so non-editable installs work).
+[tool.setuptools.package-data]
+demo = ["data/*.json"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests", "evals"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
