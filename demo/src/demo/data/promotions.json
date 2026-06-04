@@ -1,0 +1,52 @@
+[
+  {
+    "code": "WELCOME50",
+    "desc": "ส่วนลด 50 บาท สำหรับลูกค้าใหม่ เมื่อซื้อครบ 300 บาท",
+    "type": "fixed",
+    "value": 50,
+    "applies_to": "all",
+    "starts_at": "2026-06-01",
+    "ends_at": "2026-12-31",
+    "active": true
+  },
+  {
+    "code": "SAVE10",
+    "desc": "ลด 10% สำหรับสินค้าหมวดอิเล็กทรอนิกส์",
+    "type": "percent",
+    "value": 10,
+    "applies_to": "electronics",
+    "starts_at": "2026-06-15",
+    "ends_at": "2026-07-15",
+    "active": true
+  },
+  {
+    "code": "SONGKRAN2026",
+    "desc": "ลดรับเทศกาลสงกรานต์ 15% ทั้งร้าน",
+    "type": "percent",
+    "value": 15,
+    "applies_to": "all",
+    "starts_at": "2026-04-01",
+    "ends_at": "2026-04-30",
+    "active": false
+  },
+  {
+    "code": "FREESHIP",
+    "desc": "ส่งฟรีเมื่อซื้อครบ 500 บาท",
+    "type": "shipping",
+    "value": 0,
+    "applies_to": "all",
+    "starts_at": "2026-06-01",
+    "ends_at": "2026-09-30",
+    "active": true
+  },
+  {
+    "code": "BEAUTY20",
+    "desc": "ลดสินค้าความงาม 20%",
+    "type": "percent",
+    "value": 20,
+    "applies_to": "beauty",
+    "starts_at": "2026-05-01",
+    "ends_at": "2026-05-31",
+    "active": false
+  }
+]

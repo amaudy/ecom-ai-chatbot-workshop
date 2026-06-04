@@ -1,0 +1,92 @@
+[
+  {
+    "sku": "EL-1001",
+    "name_th": "หูฟังไร้สาย รุ่น Pro",
+    "name_en": "Wireless Earbuds Pro",
+    "category": "electronics",
+    "price_thb": 2590,
+    "stock": 42,
+    "attrs": { "color": "black", "battery_hours": 8, "warranty_months": 12, "wireless": true }
+  },
+  {
+    "sku": "EL-1002",
+    "name_th": "ลำโพงบลูทูธพกพา",
+    "name_en": "Portable Bluetooth Speaker",
+    "category": "electronics",
+    "price_thb": 1490,
+    "stock": 0,
+    "attrs": { "color": "blue", "battery_hours": 12, "warranty_months": 12, "waterproof": "IPX5" }
+  },
+  {
+    "sku": "EL-1003",
+    "name_th": "พาวเวอร์แบงค์ 20000mAh",
+    "name_en": "Power Bank 20000mAh",
+    "category": "electronics",
+    "price_thb": 790,
+    "stock": 120,
+    "attrs": { "color": "white", "capacity_mah": 20000, "warranty_months": 6, "fast_charge": true }
+  },
+  {
+    "sku": "HM-2001",
+    "name_th": "หม้อทอดไร้น้ำมัน 5 ลิตร",
+    "name_en": "Air Fryer 5L",
+    "category": "home",
+    "price_thb": 1990,
+    "stock": 15,
+    "attrs": { "capacity_l": 5, "power_w": 1500, "warranty_months": 24 }
+  },
+  {
+    "sku": "HM-2002",
+    "name_th": "กระติกน้ำสุญญากาศ 500 มล.",
+    "name_en": "Vacuum Flask 500ml",
+    "category": "home",
+    "price_thb": 350,
+    "stock": 200,
+    "attrs": { "capacity_ml": 500, "material": "stainless_steel", "keeps_hot_hours": 12 }
+  },
+  {
+    "sku": "FA-3001",
+    "name_th": "เสื้อยืดคอกลม ผ้าฝ้าย",
+    "name_en": "Cotton Crew-neck T-Shirt",
+    "category": "fashion",
+    "price_thb": 290,
+    "stock": 75,
+    "attrs": { "material": "cotton", "sizes": ["S", "M", "L", "XL"], "color": "white" }
+  },
+  {
+    "sku": "FA-3002",
+    "name_th": "รองเท้าผ้าใบลำลอง",
+    "name_en": "Casual Canvas Sneakers",
+    "category": "fashion",
+    "price_thb": 990,
+    "stock": 30,
+    "attrs": { "material": "canvas", "sizes": ["38", "39", "40", "41", "42"], "color": "off-white" }
+  },
+  {
+    "sku": "BE-4001",
+    "name_th": "ครีมกันแดด SPF50 PA+++",
+    "name_en": "Sunscreen SPF50 PA+++",
+    "category": "beauty",
+    "price_thb": 450,
+    "stock": 88,
+    "attrs": { "spf": 50, "volume_ml": 50, "water_resistant": true }
+  },
+  {
+    "sku": "BE-4002",
+    "name_th": "เซรั่มวิตามินซี",
+    "name_en": "Vitamin C Serum",
+    "category": "beauty",
+    "price_thb": 690,
+    "stock": 24,
+    "attrs": { "volume_ml": 30, "key_ingredient": "vitamin_c", "skin_type": "all" }
+  },
+  {
+    "sku": "GR-5001",
+    "name_th": "ข้าวหอมมะลิ 5 กก.",
+    "name_en": "Jasmine Rice 5kg",
+    "category": "grocery",
+    "price_thb": 245,
+    "stock": 60,
+    "attrs": { "weight_kg": 5, "type": "hom_mali", "origin": "Thailand" }
+  }
+]
