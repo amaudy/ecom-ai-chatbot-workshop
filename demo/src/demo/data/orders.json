@@ -1,0 +1,135 @@
+[
+  {
+    "id": "TH-100001",
+    "customer": { "name": "ส***ใจ", "phone": "08x-xxx-1234" },
+    "items": [
+      { "sku": "EL-1001", "name_th": "หูฟังไร้สาย รุ่น Pro", "name_en": "Wireless Earbuds Pro", "qty": 1, "price_thb": 2590 }
+    ],
+    "total_thb": 2590,
+    "status": "shipped",
+    "delivery_state": "in_transit",
+    "courier": "Kerry Express",
+    "eta": "2026-06-28",
+    "ordered_at": "2026-06-24"
+  },
+  {
+    "id": "TH-100002",
+    "customer": { "name": "ว***นา", "phone": "08x-xxx-9921" },
+    "items": [
+      { "sku": "HM-2001", "name_th": "หม้อทอดไร้น้ำมัน 5 ลิตร", "name_en": "Air Fryer 5L", "qty": 1, "price_thb": 1990 },
+      { "sku": "HM-2002", "name_th": "กระติกน้ำสุญญากาศ 500 มล.", "name_en": "Vacuum Flask 500ml", "qty": 2, "price_thb": 350 }
+    ],
+    "total_thb": 2690,
+    "status": "delivered",
+    "delivery_state": "delivered",
+    "courier": "Flash Express",
+    "eta": "2026-06-22",
+    "ordered_at": "2026-06-19"
+  },
+  {
+    "id": "TH-100003",
+    "customer": { "name": "ป***ส", "phone": "08x-xxx-4477" },
+    "items": [
+      { "sku": "FA-3002", "name_th": "รองเท้าผ้าใบลำลอง", "name_en": "Casual Canvas Sneakers", "qty": 1, "price_thb": 990 }
+    ],
+    "total_thb": 990,
+    "status": "processing",
+    "delivery_state": "preparing",
+    "courier": null,
+    "eta": "2026-06-30",
+    "ordered_at": "2026-06-25"
+  },
+  {
+    "id": "TH-100004",
+    "customer": { "name": "ก***พร", "phone": "08x-xxx-3030" },
+    "items": [
+      { "sku": "BE-4001", "name_th": "ครีมกันแดด SPF50 PA+++", "name_en": "Sunscreen SPF50 PA+++", "qty": 2, "price_thb": 450 }
+    ],
+    "total_thb": 900,
+    "status": "cancelled",
+    "delivery_state": "cancelled",
+    "courier": null,
+    "eta": null,
+    "ordered_at": "2026-06-20"
+  },
+  {
+    "id": "TH-100005",
+    "customer": { "name": "ณ***ฐ", "phone": "08x-xxx-7788" },
+    "items": [
+      { "sku": "EL-1003", "name_th": "พาวเวอร์แบงค์ 20000mAh", "name_en": "Power Bank 20000mAh", "qty": 1, "price_thb": 790 },
+      { "sku": "EL-1002", "name_th": "ลำโพงบลูทูธพกพา", "name_en": "Portable Bluetooth Speaker", "qty": 1, "price_thb": 1490 }
+    ],
+    "total_thb": 2280,
+    "status": "shipped",
+    "delivery_state": "out_for_delivery",
+    "courier": "Thailand Post",
+    "eta": "2026-06-26",
+    "ordered_at": "2026-06-23"
+  },
+  {
+    "id": "TH-100006",
+    "customer": { "name": "ม***ี", "phone": "08x-xxx-1515" },
+    "items": [
+      { "sku": "GR-5001", "name_th": "ข้าวหอมมะลิ 5 กก.", "name_en": "Jasmine Rice 5kg", "qty": 3, "price_thb": 245 }
+    ],
+    "total_thb": 735,
+    "status": "delivered",
+    "delivery_state": "delivered",
+    "courier": "J&T Express",
+    "eta": "2026-06-21",
+    "ordered_at": "2026-06-18"
+  },
+  {
+    "id": "TH-100007",
+    "customer": { "name": "อ***ก", "phone": "08x-xxx-6363" },
+    "items": [
+      { "sku": "BE-4002", "name_th": "เซรั่มวิตามินซี", "name_en": "Vitamin C Serum", "qty": 1, "price_thb": 690 }
+    ],
+    "total_thb": 690,
+    "status": "shipped",
+    "delivery_state": "in_transit",
+    "courier": "Kerry Express",
+    "eta": "2026-06-27",
+    "ordered_at": "2026-06-24"
+  },
+  {
+    "id": "TH-100008",
+    "customer": { "name": "ธ***า", "phone": "08x-xxx-8080" },
+    "items": [
+      { "sku": "FA-3001", "name_th": "เสื้อยืดคอกลม ผ้าฝ้าย", "name_en": "Cotton Crew-neck T-Shirt", "qty": 3, "price_thb": 290 }
+    ],
+    "total_thb": 870,
+    "status": "processing",
+    "delivery_state": "preparing",
+    "courier": null,
+    "eta": "2026-07-01",
+    "ordered_at": "2026-06-25"
+  },
+  {
+    "id": "TH-100009",
+    "customer": { "name": "ร***ย", "phone": "08x-xxx-2727" },
+    "items": [
+      { "sku": "EL-1001", "name_th": "หูฟังไร้สาย รุ่น Pro", "name_en": "Wireless Earbuds Pro", "qty": 2, "price_thb": 2590 }
+    ],
+    "total_thb": 5180,
+    "status": "returned",
+    "delivery_state": "returned",
+    "courier": "Flash Express",
+    "eta": null,
+    "ordered_at": "2026-06-15"
+  },
+  {
+    "id": "TH-100010",
+    "customer": { "name": "พ***พ", "phone": "08x-xxx-9090" },
+    "items": [
+      { "sku": "HM-2002", "name_th": "กระติกน้ำสุญญากาศ 500 มล.", "name_en": "Vacuum Flask 500ml", "qty": 1, "price_thb": 350 },
+      { "sku": "GR-5001", "name_th": "ข้าวหอมมะลิ 5 กก.", "name_en": "Jasmine Rice 5kg", "qty": 1, "price_thb": 245 }
+    ],
+    "total_thb": 595,
+    "status": "shipped",
+    "delivery_state": "in_transit",
+    "courier": "Flash Express",
+    "eta": "2026-06-29",
+    "ordered_at": "2026-06-25"
+  }
+]
