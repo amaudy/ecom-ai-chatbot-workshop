@@ -1,0 +1,15 @@
+# Local state (envs use the S3 backend; global uses local state by design)
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# Real values — only the *.example files are committed
+terraform.tfvars
+*.auto.tfvars
+backend.hcl
+
+# Plans / crash logs
+*.tfplan
+crash.log
+crash.*.log
