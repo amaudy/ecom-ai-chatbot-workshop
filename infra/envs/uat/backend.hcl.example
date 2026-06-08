@@ -1,0 +1,11 @@
+# uat remote state - copy to backend.hcl, then:
+#   terraform init -backend-config=backend.hcl
+
+bucket         = "ecom-chatbot-tfstate-uat"
+key            = "ecom-chatbot/uat/terraform.tfstate"
+region         = "ap-southeast-1"
+dynamodb_table = "ecom-chatbot-tflock-uat"
+encrypt        = true
+
+# profile  = "ecom-chatbot-uat"
+# role_arn = "arn:aws:iam::222222222222:role/terraform-deployer"

@@ -1,0 +1,11 @@
+# prod remote state - copy to backend.hcl, then:
+#   terraform init -backend-config=backend.hcl
+
+bucket         = "ecom-chatbot-tfstate-prod"
+key            = "ecom-chatbot/prod/terraform.tfstate"
+region         = "ap-southeast-1"
+dynamodb_table = "ecom-chatbot-tflock-prod"
+encrypt        = true
+
+# profile  = "ecom-chatbot-prod"
+# role_arn = "arn:aws:iam::333333333333:role/terraform-deployer"

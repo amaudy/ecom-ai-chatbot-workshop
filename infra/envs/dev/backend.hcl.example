@@ -1,0 +1,15 @@
+# dev remote state - copy to backend.hcl and fill in, then:
+#   terraform init -backend-config=backend.hcl
+#
+# The state bucket + lock table live in the dev account (or a shared tooling
+# account). Bootstrap them once with infra/global before the first init.
+
+bucket         = "ecom-chatbot-tfstate-dev"        # globally-unique; create in infra/global
+key            = "ecom-chatbot/dev/terraform.tfstate"
+region         = "ap-southeast-1"
+dynamodb_table = "ecom-chatbot-tflock-dev"
+encrypt        = true
+
+# If the state bucket is reached via a profile/role, set it here too:
+# profile  = "ecom-chatbot-dev"
+# role_arn = "arn:aws:iam::111111111111:role/terraform-deployer"

@@ -1,0 +1,29 @@
+# prod environment - copy to terraform.tfvars and fill in.
+# Treat this account as production: scoped deploy role, MFA, change review.
+
+project     = "ecom-chatbot"
+environment = "prod"
+region      = "ap-southeast-1"
+
+# --- Account selection: set EXACTLY ONE (PROD account) -------------------
+assume_role_arn = "arn:aws:iam::333333333333:role/terraform-deployer" # <- prod account id
+# aws_profile = "ecom-chatbot-prod"
+
+# --- App ------------------------------------------------------------------
+# Pin to an immutable image (tag+digest) promoted from uat by the pipeline.
+# container_image = "333333333333.dkr.ecr.ap-southeast-1.amazonaws.com/ecom-chatbot@sha256:REPLACE"
+# desired_count   = 3
+
+# HTTPS is expected in prod; provide an ACM cert (HTTP:80 will redirect to 443).
+# certificate_arn            = "arn:aws:acm:ap-southeast-1:333333333333:certificate/REPLACE"
+enable_deletion_protection = true
+enable_datadog_agent       = true
+
+# --- Bedrock --------------------------------------------------------------
+bedrock_model_id = "anthropic.claude-opus-4-8"
+
+# --- Datadog --------------------------------------------------------------
+dd_site                = "datadoghq.com"
+dd_api_key             = "REPLACE_WITH_DATADOG_API_KEY"
+datadog_aws_account_id = "464622532012"
+datadog_external_id    = "REPLACE_WITH_DATADOG_EXTERNAL_ID"
