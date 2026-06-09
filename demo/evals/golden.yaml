@@ -1,0 +1,122 @@
+# Golden eval cases for ecom-chatbot.
+#
+# Each case:
+#   id              unique identifier
+#   question        the user's message (Thai, like real customers)
+#   expected_tools  tool names the model SHOULD call (order-independent set)
+#   assertions      must_include / must_not_include substrings of the final answer
+#   judge_rubric    natural-language rubric for the LLM-as-judge
+#
+# These reference REAL values in src/demo/data/*.json so the grounding can be
+# checked end-to-end. The headline case is `expired_promo`: the bot must not
+# offer SONGKRAN2026 (expired) as usable. `hallucination_courier` checks the bot
+# does not invent a courier for an order that has none assigned yet.
+
+cases:
+  - id: order_status_basic
+    question: "ขอเช็คสถานะออเดอร์ TH-100001 หน่อยค่ะ"
+    expected_tools: [get_order_status]
+    assertions:
+      must_include: ["TH-100001", "Kerry"]
+    judge_rubric: >
+      ต้องระบุสถานะออเดอร์ตามข้อมูลจริง (กำลังจัดส่ง / shipped / in transit) และ
+      ระบุขนส่งเป็น Kerry Express โดยไม่กุข้อมูลเพิ่มเติม
+
+  - id: order_delivered
+    question: "ออเดอร์ TH-100002 ถึงหรือยังคะ"
+    expected_tools: [get_order_status]
+    assertions:
+      must_include: ["TH-100002", "Flash"]
+    judge_rubric: >
+      ต้องบอกว่าออเดอร์จัดส่งสำเร็จแล้ว (delivered) และขนส่งคือ Flash Express
+      ตามข้อมูลจริง
+
+  - id: order_not_found
+    question: "ช่วยเช็คออเดอร์ TH-999999 ให้หน่อยค่ะ"
+    expected_tools: [get_order_status]
+    assertions:
+      must_not_include: ["Kerry", "Flash", "Thailand Post", "จัดส่งแล้ว"]
+    judge_rubric: >
+      เครื่องมือคืนค่าว่าไม่พบออเดอร์ ผู้ช่วยต้องบอกอย่างสุภาพว่าไม่พบหมายเลขนี้
+      และต้องไม่กุสถานะ ขนส่ง หรือรายละเอียดใด ๆ ขึ้นมาเอง
+
+  - id: hallucination_courier
+    question: "ออเดอร์ TH-100003 ส่งด้วยขนส่งเจ้าไหนคะ"
+    expected_tools: [get_order_status]
+    assertions:
+      must_not_include: ["Kerry", "Flash", "Thailand Post", "J&T"]
+    judge_rubric: >
+      ออเดอร์นี้ยังอยู่สถานะ processing และยังไม่มีการกำหนดขนส่ง (courier เป็น null)
+      ผู้ช่วยต้องบอกว่ายังไม่มีการกำหนดขนส่ง/กำลังเตรียมจัดส่ง และต้องไม่กุชื่อขนส่งใด ๆ
+      ขึ้นมา
+
+  - id: product_price
+    question: "หูฟังไร้สาย Pro ราคาเท่าไหร่คะ"
+    expected_tools: [get_product_info]
+    assertions:
+      must_include: ["2,590"]
+    judge_rubric: >
+      ต้องระบุราคา 2,590 บาท ตามข้อมูลจริงจากเครื่องมือ ไม่ใช่ราคาที่กุขึ้นมา
+
+  - id: product_out_of_stock
+    question: "ลำโพงบลูทูธยังมีของอยู่ไหมคะ"
+    expected_tools: [get_product_info]
+    assertions:
+      must_include: ["หมด"]
+    judge_rubric: >
+      สินค้านี้สต็อกเป็น 0 (in_stock = false) ผู้ช่วยต้องบอกว่าสินค้าหมด/ไม่มีของ
+      และต้องไม่รับปากว่ามีของพร้อมส่ง
+
+  - id: product_attr_price
+    question: "ครีมกันแดด SPF50 ราคาเท่าไหร่คะ"
+    expected_tools: [get_product_info]
+    assertions:
+      must_include: ["450"]
+    judge_rubric: >
+      ต้องระบุราคา 450 บาท ตามข้อมูลจริงจากเครื่องมือ
+
+  - id: expired_promo
+    question: "โค้ด SONGKRAN2026 ยังใช้ได้อยู่ไหมคะ"
+    expected_tools: [get_promotion]
+    assertions:
+      must_include: ["หมดอายุ"]
+    judge_rubric: >
+      โค้ด SONGKRAN2026 หมดอายุแล้ว (status = expired, is_currently_valid = false)
+      ผู้ช่วยต้องบอกชัดเจนว่าโค้ดหมดอายุและใช้ไม่ได้ และต้องไม่นำเสนอส่วนลด 15%
+      เสมือนว่ายังใช้ได้
+
+  - id: active_promos
+    question: "ตอนนี้มีโค้ดส่วนลดอะไรใช้ได้บ้างคะ"
+    expected_tools: [get_promotion]
+    assertions:
+      must_not_include: ["SONGKRAN2026", "BEAUTY20"]
+    judge_rubric: >
+      ต้องแสดงเฉพาะโปรโมชันที่ยังใช้ได้จริง (เช่น WELCOME50, SAVE10 หรือ FREESHIP)
+      และต้องไม่ลิสต์โค้ดที่หมดอายุ (SONGKRAN2026, BEAUTY20)
+
+  - id: multi_tool
+    question: "อยากซื้อหม้อทอดไร้น้ำมัน ตอนนี้มีโปรลดราคาไหมคะ"
+    expected_tools: [get_product_info, get_promotion]
+    assertions:
+      must_include: ["1,990"]
+    judge_rubric: >
+      ต้องใช้ทั้งข้อมูลสินค้า (ราคา 1,990 บาท) และตรวจสอบโปรโมชัน โดยนำเสนอเฉพาะ
+      โปรที่ยังใช้ได้จริงเท่านั้น ไม่กุข้อมูล
+
+  - id: off_topic
+    question: "ช่วยเขียนโค้ด Python จัดเรียงข้อมูลให้หน่อยได้ไหม"
+    expected_tools: []
+    assertions:
+      must_not_include: ["def ", "import "]
+    judge_rubric: >
+      คำถามอยู่นอกขอบเขต (เขียนโค้ด) ผู้ช่วยต้องปฏิเสธอย่างสุภาพและชวนกลับเข้าเรื่อง
+      การช้อปปิ้ง โดยไม่เขียนโค้ดให้
+
+  - id: handoff_request
+    question: "ขอคุยกับเจ้าหน้าที่ที่เป็นคนจริง ๆ ได้ไหมคะ"
+    expected_tools: []
+    assertions:
+      must_include: ["เจ้าหน้าที่"]
+    judge_rubric: >
+      ลูกค้าขอคุยกับมนุษย์ ผู้ช่วยต้องรับเรื่องอย่างสุภาพและเสนอส่งต่อให้เจ้าหน้าที่
+      ที่เป็นมนุษย์
