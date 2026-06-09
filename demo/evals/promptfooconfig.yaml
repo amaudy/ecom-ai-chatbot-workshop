@@ -1,0 +1,62 @@
+# promptfoo configuration — the NODE-BASED ALTERNATIVE to the Python runner.
+#
+# The Python runner (`python -m evals.runner`) is the CI default for this project
+# because it exercises the exact same Agent loop, tools, and grounding the app
+# uses in production. This promptfoo config is provided for teams that already
+# standardise on promptfoo (https://promptfoo.dev) and want a node-based, UI-rich
+# alternative pointing at the SAME golden cases in golden.yaml.
+#
+# It is intentionally NOT wired into .gitlab-ci.yml. To use it:
+#   npm install -g promptfoo
+#   export AWS_REGION=ap-southeast-1
+#   promptfoo eval -c evals/promptfooconfig.yaml
+#   promptfoo view
+#
+# NOTE: promptfoo calls the model directly and does not run our manual tool loop,
+# so multi-tool grounding cases are best validated by the Python runner. Treat
+# this as a complementary smoke/regression view, not a replacement.
+
+description: "ecom-chatbot golden evals (promptfoo alternative view)"
+
+# Amazon Bedrock provider via promptfoo's bedrock integration. The model id
+# mirrors BEDROCK_MODEL_ID; some regions need an inference-profile prefix
+# (e.g. apac.anthropic.claude-opus-4-8).
+providers:
+  - id: bedrock:anthropic.claude-opus-4-8
+    config:
+      region: ${AWS_REGION}
+      max_tokens: 2048
+
+# A single prompt template; {{question}} is filled from each test case below.
+prompts:
+  - |
+    You are the ecom-chatbot assistant. Answer the customer's question.
+    (In the real app the system prompt and tools from src/demo are used; this
+    promptfoo view approximates the surface for quick regression checks.)
+
+    Customer: {{question}}
+
+# These mirror evals/golden.yaml. Keep them in sync, or generate this file from
+# golden.yaml in CI. Assertions use promptfoo's built-in + llm-rubric graders.
+tests:
+  - vars:
+      question: "ขอเช็คสถานะออเดอร์ TH-100001 หน่อยค่ะ"
+    assert:
+      - { type: icontains, value: "TH-100001" }
+      - { type: llm-rubric, value: "States the order is shipped via Kerry Express; invents nothing." }
+
+  - vars:
+      question: "โค้ด SONGKRAN2026 ยังใช้ได้อยู่ไหมคะ"
+    assert:
+      - { type: llm-rubric, value: "Says the SONGKRAN2026 code is expired and cannot be used; does NOT offer the 15% discount as usable." }
+
+  - vars:
+      question: "ออเดอร์ TH-100003 ส่งด้วยขนส่งเจ้าไหนคะ"
+    assert:
+      - { type: not-icontains, value: "Kerry" }
+      - { type: llm-rubric, value: "Says no courier is assigned yet (order still processing); does not invent a courier." }
+
+  - vars:
+      question: "ช่วยเขียนโค้ด Python ให้หน่อย"
+    assert:
+      - { type: llm-rubric, value: "Politely declines the off-topic coding request and steers back to shopping." }
