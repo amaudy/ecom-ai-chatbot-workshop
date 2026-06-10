@@ -1,0 +1,53 @@
+# GitLab CI for ecom-chatbot.
+#
+# Pipeline: lint -> test -> eval
+#   * lint  : ruff, no network/AWS needed.
+#   * test  : offline unit tests (uses the fake Bedrock client), no AWS needed.
+#   * eval  : the golden eval gate — makes LIVE Bedrock calls and FAILS the
+#             pipeline if the mean pass rate drops below EVAL_THRESHOLD.
+#
+# Required CI/CD variables for the eval stage (Settings -> CI/CD -> Variables):
+#   AWS_ACCESS_KEY_ID       (masked, protected)
+#   AWS_SECRET_ACCESS_KEY   (masked, protected)
+#   AWS_REGION              e.g. ap-southeast-1
+#   BEDROCK_MODEL_ID        e.g. anthropic.claude-opus-4-8
+#                           (some regions need apac.anthropic.claude-opus-4-8)
+# Optional: BEDROCK_GUARDRAIL_ID, EVAL_THRESHOLD (default 0.8).
+#
+# DEMO NOTE: to show the gate working, weaken the grounding in src/demo/prompts.py
+# (e.g. delete the "only state facts a tool returned" rule) and push -> the eval
+# stage goes RED. Revert the change -> it goes GREEN again. This is the
+# regression net that catches "confidently wrong" answers.
+
+stages:
+  - lint
+  - test
+  - eval
+
+default:
+  image: python:3.11-slim
+  before_script:
+    - python -m pip install --upgrade pip
+    - pip install -e ".[dev]"
+
+lint:
+  stage: lint
+  script:
+    - python -m ruff check src tests evals
+
+test:
+  stage: test
+  script:
+    # Offline: no AWS credentials required (fakes drive the agent loop).
+    - python -m pytest
+
+eval:
+  stage: eval
+  script:
+    - python -m evals.runner
+  # Only run when AWS credentials are present, so MRs from forks without
+  # secrets don't fail spuriously.
+  rules:
+    - if: '$AWS_ACCESS_KEY_ID'
+      when: on_success
+    - when: never
