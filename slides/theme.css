@@ -1,0 +1,306 @@
+/* @theme workshop */
+/* ------------------------------------------------------------------
+   "Ink & Amber" — a custom Marp theme for the AI Chatbot Workshop.
+   Deep slate/ink background, warm amber + terracotta accents,
+   Fraunces serif headers over IBM Plex Sans body. High contrast,
+   generous whitespace. Deliberately NOT the purple-gradient AI look.
+   ------------------------------------------------------------------ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --ink:        #12161d;   /* page background           */
+  --ink-2:      #1a212b;   /* raised panels / code      */
+  --ink-3:      #232c39;   /* borders, table lines      */
+  --paper:      #ECE7DD;   /* warm off-white body text  */
+  --paper-dim:  #9aa6b6;   /* muted / secondary text    */
+  --amber:      #E2A24B;   /* primary accent            */
+  --terracotta: #C8643C;   /* secondary accent          */
+  --sage:       #8FB08A;   /* "good / fact" green        */
+  --serif: 'Fraunces', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --sans:  'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono:  'IBM Plex Mono', 'SF Mono', ui-monospace, Menlo, monospace;
+}
+
+/* ------------------------------- base ------------------------------ */
+section {
+  width: 1280px;
+  height: 720px;
+  padding: 64px 80px 72px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 25px;
+  line-height: 1.5;
+  letter-spacing: 0.1px;
+  justify-content: flex-start;
+}
+
+/* thin amber rule under every content title */
+section h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 40px;
+  line-height: 1.12;
+  color: var(--paper);
+  margin: 0 0 26px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--ink-3);
+  letter-spacing: -0.2px;
+}
+section h1::after {                       /* short amber tick on the rule */
+  content: "";
+  position: absolute;
+  left: 80px;
+  width: 64px;
+  border-bottom: 2px solid var(--amber);
+  margin-top: 12px;
+}
+
+section h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 29px;
+  color: var(--amber);
+  margin: 18px 0 8px;
+}
+section h3 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 23px;
+  color: var(--paper);
+  margin: 14px 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+section p { margin: 0 0 14px; }
+strong { color: var(--amber); font-weight: 600; }
+em { color: var(--paper); font-style: italic; }
+a { color: var(--terracotta); text-decoration: none; border-bottom: 1px solid rgba(200,100,60,.4); }
+
+ul, ol { margin: 6px 0 14px; padding-left: 1.1em; }
+li { margin: 9px 0; }
+li::marker { color: var(--terracotta); }
+ul ul, ol ol { margin: 4px 0; }
+ul ul li::marker { color: var(--paper-dim); }
+
+/* ------------------------------- code ------------------------------ */
+code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  background: var(--ink-2);
+  color: #f0d8b6;
+  padding: 1px 7px;
+  border-radius: 5px;
+}
+pre {
+  background: var(--ink-2);
+  border: 1px solid var(--ink-3);
+  border-left: 3px solid var(--amber);
+  border-radius: 8px;
+  padding: 20px 24px;
+  font-size: 19px;
+  line-height: 1.5;
+  overflow: visible;
+}
+pre code {
+  background: transparent;
+  color: #d8dee9;
+  padding: 0;
+  font-size: 19px;
+}
+
+/* ------------------------------ tables ----------------------------- */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 8px 0 14px;
+  font-size: 21px;
+}
+th {
+  font-family: var(--sans);
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+  background: var(--amber);
+  padding: 9px 14px;
+  border: none;
+}
+th:first-child { border-top-left-radius: 6px; }
+th:last-child  { border-top-right-radius: 6px; }
+td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--ink-3);
+  vertical-align: top;
+  color: var(--paper);
+}
+tbody tr:nth-child(even) td { background: rgba(255,255,255,.025); }
+tbody tr:last-child td { border-bottom: none; }
+
+/* ------------------------- blockquote = callout -------------------- */
+blockquote {
+  font-family: var(--serif);
+  font-size: 28px;
+  line-height: 1.4;
+  color: var(--paper);
+  border: none;
+  border-left: 4px solid var(--terracotta);
+  background: rgba(200,100,60,.08);
+  margin: 16px 0;
+  padding: 18px 28px;
+  border-radius: 0 8px 8px 0;
+}
+blockquote strong { color: var(--terracotta); }
+
+/* ----------------------- pagination & footer ----------------------- */
+section::after {                          /* page number */
+  color: var(--paper-dim);
+  font-family: var(--mono);
+  font-size: 15px;
+  right: 40px;
+  bottom: 28px;
+}
+footer {
+  color: var(--paper-dim);
+  font-family: var(--sans);
+  font-size: 14px;
+  letter-spacing: .4px;
+  left: 80px;
+  bottom: 26px;
+}
+header {
+  color: var(--paper-dim);
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 1px;
+  right: 80px;
+  top: 30px;
+  text-transform: uppercase;
+}
+
+/* =================================================================== */
+/*  LEAD  — title / thesis slides                                       */
+/* =================================================================== */
+section.lead {
+  justify-content: center;
+  background:
+    radial-gradient(1100px 520px at 12% -8%, rgba(226,162,75,.14), transparent 60%),
+    radial-gradient(900px 520px at 108% 112%, rgba(200,100,60,.13), transparent 55%),
+    var(--ink);
+  padding: 0 110px;
+}
+section.lead h1 {
+  font-size: 64px;
+  line-height: 1.06;
+  border: none;
+  margin-bottom: 18px;
+  letter-spacing: -0.6px;
+}
+section.lead h1::after { content: none; }
+section.lead h2 {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 25px;
+  color: var(--paper-dim);
+  text-transform: none;
+  letter-spacing: 0;
+  margin: 0 0 30px;
+}
+section.lead blockquote {
+  font-size: 31px;
+  background: transparent;
+  border-left: 4px solid var(--amber);
+  padding: 6px 0 6px 28px;
+}
+section.lead .kicker,
+section.lead p.kicker {
+  font-family: var(--mono);
+  font-size: 16px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 18px;
+}
+
+/* =================================================================== */
+/*  DIVIDER — section breaks                                            */
+/* =================================================================== */
+section.divider {
+  justify-content: center;
+  background:
+    linear-gradient(110deg, var(--ink) 60%, var(--ink-2) 100%);
+  padding: 0 110px;
+}
+section.divider .num,
+section.divider h3 {
+  font-family: var(--mono);
+  font-size: 18px;
+  letter-spacing: 4px;
+  color: var(--terracotta);
+  text-transform: uppercase;
+  margin: 0 0 12px;
+  border: none;
+}
+section.divider h1 {
+  font-size: 58px;
+  line-height: 1.05;
+  border: none;
+  margin: 0 0 16px;
+  letter-spacing: -0.5px;
+}
+section.divider h1::after { content: none; }
+section.divider p {
+  font-size: 24px;
+  color: var(--paper-dim);
+  max-width: 760px;
+}
+section.divider strong { color: var(--amber); }
+
+/* =================================================================== */
+/*  Utility classes                                                    */
+/* =================================================================== */
+
+/* dense slides (big comparison tables) */
+section.tight { font-size: 21px; }
+section.tight table { font-size: 17.5px; }
+section.tight th, section.tight td { padding: 7px 11px; }
+section.tight pre, section.tight pre code { font-size: 16.5px; }
+section.tight li { margin: 6px 0; }
+
+/* ASCII / monospace diagram block */
+section .diagram,
+pre.diagram {
+  font-family: var(--mono);
+  font-size: 17px;
+  line-height: 1.32;
+  color: var(--paper);
+  background: var(--ink-2);
+  border: 1px solid var(--ink-3);
+  border-left: 3px solid var(--terracotta);
+  border-radius: 8px;
+  padding: 22px 26px;
+  white-space: pre;
+}
+
+/* the recurring thesis stripe — drop a <p class="rule"> anywhere */
+p.rule, .rule {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 23px;
+  color: var(--amber);
+  border-top: 1px solid var(--ink-3);
+  padding-top: 14px;
+  margin-top: 18px;
+}
+
+/* two-column helper: wrap content in <div class="cols"> */
+.cols { display: flex; gap: 40px; }
+.cols > * { flex: 1; }
+
+/* small caption / aside */
+.cap { color: var(--paper-dim); font-size: 19px; }
+
+/* coloured inline chips */
+.fact  { color: var(--sage); font-weight: 600; }
+.bad   { color: var(--terracotta); font-weight: 600; }
